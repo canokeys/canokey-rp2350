@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "canokey-rp2350"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+crate-type = ["staticlib"]
+path = "src/lib.rs"
+
+[dependencies]
+canokey-core = { path = "canokey-core/crates/core", default-features = false, features = ["usb", "touch"] }
+canokey-crypto-backend = { path = "canokey-core/crates/crypto-backend", default-features = false, features = ["ctap", "piv", "pass", "oath", "openpgp"] }
+canokey-ffi = { path = "canokey-core/crates/ffi", default-features = false, features = [
+    "device-runtime",
+    "static-backend",
+    "usb-device",
+    "usb-webusb",
+    "usb-hid",
+    "usb-keyboard",
+    "admin",
+    "pass",
+    "oath",
+    "openpgp",
+    "piv",
+    "ctap",
+] }
+canokey-platform-api = { path = "canokey-core/crates/platform-api", default-features = false, features = ["oath", "openpgp", "piv", "ctap"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+overflow-checks = true
+
+[lints.rust]
+warnings = "deny"
